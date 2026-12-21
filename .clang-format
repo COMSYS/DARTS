@@ -1,0 +1,16 @@
+BasedOnStyle: gnu
+ColumnLimit: 80
+AlwaysBreakAfterDefinitionReturnType: All
+AlwaysBreakAfterReturnType: All
+#PenaltyReturnTypeOnItsOwnLine: 0
+TabWidth: 2
+UseTab: Never
+SeparateDefinitionBlocks: Always
+MaxEmptyLinesToKeep: 1
+EmptyLineAfterAccessModifier: Never
+EmptyLineBeforeAccessModifier: Always
+#KeepEmptyLinesAtEOF: false
+KeepEmptyLinesAtTheStartOfBlocks: false
+ReflowComments: true
+FixNamespaceComments: true
+AlwaysBreakTemplateDeclarations: Yes

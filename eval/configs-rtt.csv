@@ -1,0 +1,8 @@
+name,port,proto,payload,mode,dns,anchor
+baseline,8443,tcp,4096,baseline,warm,n/a
+gcm,8443,tcp,4096,darts,warm,pre
+mldsa44,8444,tcp,4096,darts,warm,pre
+mldsa65,8445,tcp,4096,darts,warm,pre
+mldsa87,8446,tcp,4096,darts,warm,pre
+ecdsa384,8457,tcp,4096,darts,warm,pre
+pq-full,8456,tcp,4096,darts,warm,pre

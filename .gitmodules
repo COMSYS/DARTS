@@ -1,0 +1,8 @@
+[submodule "depends/wolfssl"]
+	path = depends/wolfssl
+	url = https://github.com/wolfSSL/wolfssl.git
+	ignore = dirty
+[submodule "depends/bind9"]
+	path = depends/bind9
+	url = https://gitlab.isc.org/isc-projects/bind9.git
+	ignore = dirty

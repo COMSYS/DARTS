@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: "If you use DARTS or this code, please cite the paper below."
+title: "DARTS: DNS-based Advertisements for Secure Communication"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/COMSYS/DARTS"
+authors:
+  - family-names: Heye
+    given-names: David
+    affiliation: RWTH Aachen University
+  - family-names: Heidenreich
+    given-names: Felix
+    affiliation: RWTH Aachen University
+  - family-names: Wehrle
+    given-names: Klaus
+    affiliation: RWTH Aachen University
+  - family-names: Pennekamp
+    given-names: Jan
+    affiliation: RWTH Aachen University
+keywords:
+  - cipher suite negotiation
+  - cryptographic agility
+  - security policy distribution
+preferred-citation:
+  type: conference-paper
+  title: "DARTS: DNS-based Advertisements for Secure Communication"
+  authors:
+    - family-names: Heye
+      given-names: David
+      affiliation: RWTH Aachen University
+    - family-names: Heidenreich
+      given-names: Felix
+      affiliation: RWTH Aachen University
+    - family-names: Wehrle
+      given-names: Klaus
+      affiliation: RWTH Aachen University
+    - family-names: Pennekamp
+      given-names: Jan
+      affiliation: RWTH Aachen University
+  collection-title: "The 42nd ACM/SIGAPP Symposium on Applied Computing (SAC '27)"
+  conference:
+    name: "The 42nd ACM/SIGAPP Symposium on Applied Computing"
+    alias: "SAC '27"
+    city: Gwangju
+    country: KR
+    date-start: 2027-04-05
+    date-end: 2027-04-09
+  publisher:
+    name: ACM
+    city: New York
+    region: NY
+    country: US
+  year: 2027
+  month: 4
+  doi: 10.1145/3863959.3873441
+  isbn: 979-8-4007-3136-5
+  pages: 10

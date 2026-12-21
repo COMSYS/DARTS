@@ -1,0 +1,57 @@
+From d08ddb9c1ce327397de9d3c0a1b6e7d13a20a700 Mon Sep 17 00:00:00 2001
+From: David Heye <david.heye@comsys.rwth-aachen.de>
+Date: Mon, 28 Sep 2026 22:38:22 +0200
+Subject: Add the secprofile SvcParamKey (13) to SVCB
+
+Registers the DARTS security profile as SvcParamKey 13 with base64
+presentation, so zone files can carry secprofile=<base64>.  The wire
+format is unchanged.
+---
+ lib/dns/rdata/in_1/svcb_64.c |  6 ++++++
+ tests/dns/rdata_test.c       | 14 ++++++++++++++
+ 2 files changed, 20 insertions(+)
+
+diff --git a/lib/dns/rdata/in_1/svcb_64.c b/lib/dns/rdata/in_1/svcb_64.c
+index 2ffb1ebb8e..eb760419e7 100644
+--- a/lib/dns/rdata/in_1/svcb_64.c
++++ b/lib/dns/rdata/in_1/svcb_64.c
+@@ -52,6 +52,12 @@ static const struct {
+ 	{ "ech", 5, sbpr_base64, true },
+ 	{ "ipv6hint", 6, sbpr_ipv6s, true },
+ 	{ "dohpath", 7, sbpr_dohpath, false },
++	/*
++	 * DARTS security profile (SvcParamKey 13), not IANA-registered.
++	 * "initial" makes svcparamkey() use the name and base64 encoding
++	 * instead of key13= with text escaping.
++	 */
++	{ "secprofile", 13, sbpr_base64, true },
+ };
+ 
+ static isc_result_t
+diff --git a/tests/dns/rdata_test.c b/tests/dns/rdata_test.c
+index 9938f5a816..a77ca01bf8 100644
+--- a/tests/dns/rdata_test.c
++++ b/tests/dns/rdata_test.c
+@@ -3027,6 +3027,20 @@ ISC_RUN_TEST_IMPL(https_svcb) {
+ 		TEXT_VALID_LOOP(1, "2 svc.example.net. ech=abcdefghijkl"),
+ 		/* bad base64 */
+ 		TEXT_INVALID("2 svc.example.net. ech=abcdefghijklm"),
++		/* secprofile (SvcParamKey 13): base64 value */
++		TEXT_VALID_LOOP(1, "1 svc.example.net. "
++				   "secprofile=AQITAQAXAAEAAAAAar2igAAAAABqxt0A"
++				   "qi1dpUvfB+bJsCSfqHSg3Se6lrIDIWKO5wed2lsH082"
++				   "ZOi9uEHrJ/VcNERBr+jQLJ2nt6GZ84ovH2OnOne9/1Q"
++				   "=="),
++		/* key order: alpn (key 1) sorts before secprofile (key 13) */
++		TEXT_VALID_LOOP(2, "1 svc.example.net. alpn=\"h2\" "
++				   "secprofile=AQITAQAXAAEAAAAAar2igAAAAABqxt0A"
++				   "qi1dpUvfB+bJsCSfqHSg3Se6lrIDIWKO5wed2lsH082"
++				   "ZOi9uEHrJ/VcNERBr+jQLJ2nt6GZ84ovH2OnOne9/1Q"
++				   "=="),
++		/* bad base64 length */
++		TEXT_INVALID("1 svc.example.net. secprofile=AQITAQAXAAEAAAAAa"),
+ 		TEXT_VALID_LOOP(1, "2 svc.example.net. key8=\"2222\""),
+ 		/* Out of key order on input (alpn == key1). */
+ 		TEXT_VALID_LOOPCHG(2,
+
+base-commit: c3d4465e57f2771d780c82f413d4dc4cc779fb64
